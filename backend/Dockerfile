@@ -14,7 +14,7 @@ COPY requirements.txt .
 RUN apt-get update && apt-get install -y libgl1 libglib2.0-0
 
 #update package manager
-RUN pip install --no-cache-dir --upgrade pip
+RUN pip install --no-cache-dir --default-timeout=300 --retries 10 -r requirements.txt
 
 #download all depency
 RUN pip install --no-cache-dir -r requirements.txt
