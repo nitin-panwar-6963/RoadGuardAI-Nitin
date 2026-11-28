@@ -5,8 +5,6 @@ WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_DEFAULT_TIMEOUT=120 \
-    PIP_RETRIES=15 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
 # System dependencies
@@ -14,12 +12,12 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends git libgl1 libglib2.0-0 && \
     rm -rf /var/lib/apt/lists/*
 
-# Copy requirements first (layer caching)
+# Pre-downloaded wheels (no internet needed during build)
+COPY wheels /wheels
 COPY requirements.txt .
 
-# Install dependencies (pip upgrade step removed; pip cache kept between retries)
-RUN --mount=type=cache,target=/root/.cache/pip \
-    pip install -r requirements.txt
+# Offline install from local wheels
+RUN pip install --no-index --find-links=/wheels -r requirements.txt
 
 # Copy the rest of the code
 COPY . .
