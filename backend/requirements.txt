@@ -1,4 +1,4 @@
-# CPU-only PyTorch (Aapka 2GB+ size save karega)
+# CPU-only PyTorch index (install torch/torchvision first in Dockerfile for better caching & timeout control)
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.12.1+cpu
 torchvision==0.27.1+cpu
@@ -11,7 +11,7 @@ gunicorn==23.0.0
 # Database & Auth
 SQLAlchemy==2.0.36
 PyMySQL==1.1.1
-pydantic
+pydantic>=2.7.0,<3.0.0
 pydantic-settings==2.6.1
 python-dotenv==1.0.1
 python-multipart==0.0.17
