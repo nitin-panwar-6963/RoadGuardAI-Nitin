@@ -14,8 +14,11 @@ RUN apt-get update && \
 # Copy requirements first for Docker caching
 COPY requirements.txt .
 
-# Install Python dependencies with increased timeout
-RUN pip install --no-cache-dir  -r requirements.txt
+# Install Python dependencies with increased timeout and retries
+RUN pip install --no-cache-dir \
+    --default-timeout=300 \
+    --retries 10 \
+    -r requirements.txt
 
 # Copy application code
 COPY . .
