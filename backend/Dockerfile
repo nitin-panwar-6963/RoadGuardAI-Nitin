@@ -6,20 +6,18 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_DEFAULT_TIMEOUT=120 \
-    PIP_RETRIES=15
+    PIP_RETRIES=15 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
 
 # System dependencies
 RUN apt-get update && \
     apt-get install -y --no-install-recommends git libgl1 libglib2.0-0 && \
     rm -rf /var/lib/apt/lists/*
 
-# Upgrade pip
-RUN pip install --no-cache-dir --upgrade pip
-
 # Copy requirements first (layer caching)
 COPY requirements.txt .
 
-# Install dependencies (pip cache keeps downloaded wheels between retries)
+# Install dependencies (pip upgrade step removed; pip cache kept between retries)
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install -r requirements.txt
 
